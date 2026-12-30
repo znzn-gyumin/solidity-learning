@@ -39,7 +39,7 @@ describe("My Token", () => {
   describe("Mint", () => {
     it("should return 1MT balance for signer 0", async () => {
       const signer0 = signers[0];
-      expect(await myTokenC.balance0f(signer0)).equal(
+      expect(await myTokenC.balanceOf(signer0)).equal(
         mintingAmount * 10n ** decimals,
       );
     });
@@ -60,7 +60,7 @@ describe("My Token", () => {
           signer1.address,
           hre.ethers.parseUnits("0.5", decimals),
         );
-      expect(await myTokenC.balance0f(signer1.address)).equal(
+      expect(await myTokenC.balanceOf(signer1.address)).equal(
         hre.ethers.parseUnits("0.5", decimals),
       );
     });
@@ -97,10 +97,10 @@ describe("My Token", () => {
           signer1.address,
           hre.ethers.parseUnits("1", decimals),
         );
-      expect(await myTokenC.balance0f(signer1.address)).equal(
+      expect(await myTokenC.balanceOf(signer1.address)).equal(
         hre.ethers.parseUnits("1", decimals),
       );
-      expect(await myTokenC.balance0f(signer0.address)).equal(
+      expect(await myTokenC.balanceOf(signer0.address)).equal(
         mintingAmount * 10n ** decimals - hre.ethers.parseUnits("1", decimals),
       );
     });
